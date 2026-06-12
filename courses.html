@@ -1,223 +1,280 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh sách khóa học</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
 
-    <!-- Navbar -->
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
-
-            <a class="navbar-brand" href="index.html">
-                CodeLearn Hub
-            </a>
-
-            <button class="navbar-toggler"
-                data-bs-toggle="collapse"
-                data-bs-target="#menu">
-
+            <a class="navbar-brand fw-bold text-primary" href="index.html">CodeLearn Hub</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
-
                 <ul class="navbar-nav ms-auto">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            Trang chủ
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active" href="courses.html">
-                            Khóa học
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="register.html">
-                            Đăng ký
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="registrations.html">
-                            Danh sách
-                        </a>
-                    </li>
-
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="courses.html">Khóa học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Đăng ký</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registrations.html">Danh sách</a></li>
                 </ul>
-
             </div>
         </div>
     </nav>
 
 
     <div class="container my-4">
+        <h2 class="text-center fw-bold mb-4 text-dark">Danh sách khóa học</h2>
 
-        <h2 class="text-center mb-4">
-            Danh sách khóa học
-        </h2>
-
-        <!-- Search -->
-
-        <div class="row mb-3">
-
+        <div class="row mb-3 g-2">
             <div class="col-md-4">
-
-                <input
-                    type="text"
-                    id="searchInput"
-                    class="form-control"
-                    placeholder="Tìm khóa học">
-
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm khóa học...">
             </div>
 
             <div class="col-md-3">
-
                 <select id="categoryFilter" class="form-select">
-
-                    <option value="">
-                        Tất cả danh mục
-                    </option>
-
-                    <option value="Frontend">
-                        Frontend
-                    </option>
-
-                    <option value="Backend">
-                        Backend
-                    </option>
-
-                    <option value="Database">
-                        Database
-                    </option>
-
-                    <option value="Programming">
-                        Programming
-                    </option>
-
-                    <option value="AI">
-                        AI
-                    </option>
-
+                    <option value="">Tất cả danh mục</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Database">Database</option>
+                    <option value="Programming">Programming</option>
+                    <option value="AI">AI</option>
                 </select>
-
             </div>
 
             <div class="col-md-3">
-
                 <select id="levelFilter" class="form-select">
-
-                    <option value="">
-                        Tất cả cấp độ
-                    </option>
-
-                    <option value="Beginner">
-                        Beginner
-                    </option>
-
-                    <option value="Intermediate">
-                        Intermediate
-                    </option>
-
+                    <option value="">Tất cả cấp độ</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
                 </select>
-
             </div>
 
             <div class="col-md-2">
-
-                <button
-                    class="btn btn-secondary w-100"
-                    onclick="resetFilter()">
-
-                    Reset
-
-                </button>
-
+                <button class="btn btn-secondary w-100" onclick="resetFilter()">Reset</button>
             </div>
-
         </div>
 
-        <!-- Danh sách -->
-
-        <div class="row" id="courseList">
-
-        </div>
-
+        <div class="row" id="courseList"></div>
     </div>
 
 
-    <!-- Modal -->
-
-    <div class="modal fade"
-        id="courseModal">
-
+    <div class="modal fade" id="courseModal" tabindex="-1">
         <div class="modal-dialog">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-
-                    <h5 id="modalTitle"></h5>
-
-                    <button
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                    </button>
-
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark text-white">
+                    <h5 id="modalTitle" class="modal-title fw-bold"></h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-
                 <div class="modal-body">
-
-                    <img
-                        id="modalImage"
-                        class="img-fluid mb-3">
-
-                    <p id="modalDetail"></p>
-
-                    <p>
-                        <strong>Danh mục:</strong>
-                        <span id="modalCategory"></span>
-                    </p>
-
-                    <p>
-                        <strong>Cấp độ:</strong>
-                        <span id="modalLevel"></span>
-                    </p>
-
-                    <p>
-                        <strong>Ngày học:</strong>
-                        <span id="modalDate"></span>
-                    </p>
-
+                    <img id="modalImage" class="img-fluid rounded mb-3 shadow-sm" style="width: 100%; max-height: 250px; object-fit: cover;">
+                    <p id="modalDetail" class="text-secondary"></p>
+                    <hr>
+                    <p><strong>Danh mục:</strong> <span id="modalCategory" class="badge bg-primary"></span></p>
+                    <p><strong>Cấp độ:</strong> <span id="modalLevel" class="badge bg-success"></span></p>
+                    <p><strong>Ngày khai giảng:</strong> <span id="modalDate" class="text-muted"></span></p>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
-    <script src="assets/js/data.js"></script>
 
-    <script src="assets/js/main.js"></script>
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1 fw-semibold">Sinh viên thực hiện:</p>
+            <p class="mb-0 text-white-50">Ký Nhật Tiểu Quyên - 24210501033 - 242101TH001</p>
+        </div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // NOTE: ĐƯỜNG DẪN ĐÃ ĐƯỢC ĐỔI CHÍNH XÁC THÀNH ASSETS/IMAGES/ ĐỒNG BỘ VỚI THƯ MỤC TRÊN MÁY BẠN
+        const courses = [
+            {
+                id: 1,
+                title: "Lập trình Frontend cơ bản",
+                description: "Học HTML, CSS, JavaScript và Bootstrap 5 thực chiến từ con số 0.",
+                image: "assets/images/1.jpg", 
+                category: "Frontend",
+                level: "Beginner",
+                detail: "Khóa học xây dựng nền tảng vững chắc về Front-End. Học viên được thực hành cắt giao diện website chuẩn responsive tương thích mọi loại thiết bị điện thoại, máy tính.",
+                date: "20/07/2026"
+            },
+            {
+                id: 2,
+                title: "Lập trình Backend NodeJS",
+                description: "Xây dựng hệ thống Server, RESTful API mạnh mẽ với NodeJS và Express.",
+                image: "assets/images/2.jpg", 
+                category: "Backend",
+                level: "Intermediate",
+                detail: "Khóa học đi sâu vào tư duy lập trình phía Máy chủ (Server). Quản lý luồng dữ liệu, xử lý xác thực người dùng (Auth) và thiết kế hệ thống tối ưu hiệu năng cao.",
+                date: "25/07/2026"
+            },
+            {
+                id: 3,
+                title: "Cơ sở dữ liệu MySQL",
+                description: "Làm chủ ngôn ngữ SQL, thiết kế và tối ưu hóa cơ sở dữ liệu doanh nghiệp.",
+                image: "assets/images/3.jpg", 
+                category: "Database",
+                level: "Beginner",
+                detail: "Học cách viết các câu lệnh truy vấn từ cơ bản đến phức tạp, tối ưu chỉ mục (Index), liên kết bảng dữ liệu phục vụ cho các ứng dụng thực tế lớn.",
+                date: "01/08/2026"
+            },
+            {
+                id: 4,
+                title: "Nhập môn Trí tuệ nhân tạo (AI)",
+                description: "Khám phá thế giới AI, học máy (Machine Learning) và ứng dụng thực tế.",
+                image: "assets/images/4.jpg", 
+                category: "AI",
+                level: "Intermediate",
+                detail: "Hiểu bản chất cách hoạt động của các mô hình AI lớn hiện nay. Thực hành huấn luyện các mô hình phân loại dữ liệu và nhận diện hình ảnh cơ bản.",
+                date: "15/08/2026"
+            },
+            {
+                id: 5,
+                title: "Lập trình ứng dụng ReactJS",
+                description: "Làm chủ thư viện UI phổ biến nhất thế giới để xây dựng Single Page Application.",
+                image: "assets/images/5.jpg", 
+                category: "Frontend",
+                level: "Intermediate",
+                detail: "Học về Component, State, Props, Hooks và cách quản lý State toàn cục với Redux. Tự xây dựng các ứng dụng Web App mượt mà, tốc độ cao.",
+                date: "18/08/2026"
+            },
+            {
+                id: 6,
+                title: "Xây dựng Web API bằng Java Boot",
+                description: "Phát triển các ứng dụng Backend quy mô lớn, tính bảo mật cao với Spring Framework.",
+                image: "assets/images/6.jpg", 
+                category: "Backend",
+                level: "Intermediate",
+                detail: "Lập trình Backend chuyên nghiệp với Java Spring Boot. Thiết lập kiến trúc Microservices, tích hợp bảo mật Spring Security và kết nối Hibernate/JPA.",
+                date: "22/08/2026"
+            },
+            {
+                id: 7,
+                title: "Cơ bản ngôn ngữ Python",
+                description: "Bước đệm hoàn hảo cho người mới bắt đầu học lập trình và phân tích dữ liệu.",
+                image: "assets/images/7.jpg", 
+                category: "Programming",
+                level: "Beginner",
+                detail: "Học cú pháp Python, các cấu trúc dữ liệu cơ bản (List, Dict), lập trình hướng đối tượng (OOP) và làm quen với thư viện xử lý số liệu Pandas.",
+                date: "05/09/2026"
+            },
+            {
+                id: 8,
+                title: "Phân tích dữ liệu với MongoDB",
+                description: "Làm chủ cơ sở dữ liệu dạng tài liệu NoSQL linh hoạt, mở rộng quy mô lớn.",
+                image: "assets/images/8.jpg", 
+                category: "Database",
+                level: "Intermediate",
+                detail: "Tìm hiểu kiến trúc dữ liệu phi quan hệ (NoSQL). Thực hành các kỹ thuật lưu trữ dữ liệu JSON/BSON, Aggregation Pipeline nâng cao để phân tích dữ liệu lớn.",
+                date: "12/09/2026"
+            }
+        ];
+
+        const courseList = document.getElementById("courseList");
+
+        // --- HÀM IN DANH SÁCH KHÓA HỌC RA MÀN HÌNH ---
+        function renderCourses(data) {
+            if (!courseList) return;
+            courseList.innerHTML = "";
+
+            if (data.length === 0) {
+                courseList.innerHTML = `<div class="col-12 text-center text-muted my-5">Không tìm thấy khóa học nào phù hợp!</div>`;
+                return;
+            }
+
+            data.forEach(course => {
+                // NOTE: ĐOẠN SỬ LÝ onerror GIÚP NẾU ẢNH LÀ ĐUÔI .PNG MÀ GÕ .JPG THÌ NÓ TỰ ĐỘNG ĐỔI ĐUÔI ĐỂ HIỂN THỊ, KHÔNG BỊ CHẾT ẢNH
+                courseList.innerHTML += `
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="${course.image}" onerror="this.onerror=null; this.src=this.src.replace('.jpg', '.png');" class="card-img-top" alt="${course.title}" style="height: 160px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="fw-bold text-dark text-truncate">${course.title}</h5>
+                            <p class="text-muted small text-truncate-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 40px;">${course.description}</p>
+                            <span class="badge bg-primary">${course.category}</span>
+                            <span class="badge bg-success">${course.level}</span>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 d-flex justify-content-between pb-3">
+                            <button class="btn btn-info btn-sm text-white fw-semibold" onclick="showDetail(${course.id})">Chi tiết</button>
+                            <a href="register.html" class="btn btn-primary btn-sm fw-semibold">Đăng ký</a>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+        }
+
+        renderCourses(courses);
+
+        // --- LẮNG NGHE SỰ KIỆN CÁC Ô BỘ LỌC ---
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) searchInput.addEventListener("keyup", filterData);
+
+        const categoryFilter = document.getElementById("categoryFilter");
+        if (categoryFilter) categoryFilter.addEventListener("change", filterData);
+
+        const levelFilter = document.getElementById("levelFilter");
+        if (levelFilter) levelFilter.addEventListener("change", filterData);
+
+        // --- HÀM XỬ LÝ LỌC DỮ LIỆU TỔNG HỢP ---
+        function filterData() {
+            let keyword = document.getElementById("searchInput").value.toLowerCase();
+            let category = document.getElementById("categoryFilter").value;
+            let level = document.getElementById("levelFilter").value;
+
+            let result = courses.filter(course => {
+                let matchName = course.title.toLowerCase().includes(keyword);
+                let matchCategory = category === "" || course.category === category;
+                let matchLevel = level === "" || course.level === level;
+
+                return matchName && matchCategory && matchLevel;
+            });
+
+            renderCourses(result);
+        }
+
+        // --- HÀM RESET BỘ LỌC VỀ MẶC ĐỊNH ---
+        function resetFilter() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("categoryFilter").value = "";
+            document.getElementById("levelFilter").value = "";
+            renderCourses(courses);
+        }
+
+        // --- HÀM XEM CHI TIẾT HIỂN THỊ MODAL ---
+        function showDetail(id) {
+            let course = courses.find(item => item.id === id);
+            if (!course) return;
+
+            document.getElementById("modalTitle").innerText = course.title;
+            
+            // NOTE: TỰ ĐỘNG BẮT LỖI ĐUÔI FILE CHO ẢNH TRÊN MODAL
+            const modalImgEl = document.getElementById("modalImage");
+            modalImgEl.src = course.image;
+            modalImgEl.onerror = function() {
+                this.onerror = null;
+                this.src = this.src.replace('.jpg', '.png');
+            };
+
+            document.getElementById("modalDetail").innerText = course.detail;
+            document.getElementById("modalCategory").innerText = course.category;
+            document.getElementById("modalLevel").innerText = course.level;
+            document.getElementById("modalDate").innerText = course.date;
+
+            let modal = new bootstrap.Modal(document.getElementById("courseModal"));
+            modal.show();
+        }
     </script>
-
 </body>
-
 </html>

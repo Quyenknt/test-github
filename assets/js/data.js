@@ -1,91 +1,85 @@
+// NOTE: FILE CHỨA MẢNG DỮ LIỆU GỐC CỦA TOÀN BỘ 8 KHÓA HỌC
+// NOTE: ĐƯỜNG DẪN ẢNH ĐÃ ĐƯỢC CHUYỂN THÀNH ẢNH CÓ SẴN TRONG THƯ MỤC CỦA MÁY TỪ 1 ĐẾN 8
+
 const courses = [
-
-{
-id: 1,
-title: "HTML CSS Cơ Bản",
-category: "Frontend",
-level: "Beginner",
-image: "assets/images/course1.jpg",
-date: "2026-07-10",
-description: "Học HTML và CSS từ cơ bản.",
-detail: "Tìm hiểu cấu trúc HTML, CSS và xây dựng giao diện web."
-},
-
-{
-id: 2,
-title: "JavaScript DOM",
-category: "Frontend",
-level: "Intermediate",
-image: "assets/images/course2.jpg",
-date: "2026-07-15",
-description: "Làm việc với DOM.",
-detail: "Xử lý sự kiện và thao tác giao diện bằng JavaScript."
-},
-
-{
-id: 3,
-title: "Bootstrap 5",
-category: "Frontend",
-level: "Beginner",
-image: "assets/images/course3.jpg",
-date: "2026-07-20",
-description: "Thiết kế giao diện nhanh.",
-detail: "Sử dụng Grid, Card, Navbar và Modal."
-},
-
-{
-id: 4,
-title: "PHP Cơ Bản",
-category: "Backend",
-level: "Beginner",
-image: "assets/images/course4.jpg",
-date: "2026-07-25",
-description: "Nhập môn PHP.",
-detail: "Làm quen cú pháp PHP và xử lý dữ liệu."
-},
-
-{
-id: 5,
-title: "NodeJS",
-category: "Backend",
-level: "Intermediate",
-image: "assets/images/course5.jpg",
-date: "2026-08-01",
-description: "Backend với NodeJS.",
-detail: "Xây dựng ứng dụng server đơn giản bằng NodeJS."
-},
-
-{
-id: 6,
-title: "MySQL",
-category: "Database",
-level: "Beginner",
-image: "assets/images/course6.jpg",
-date: "2026-08-05",
-description: "Quản lý cơ sở dữ liệu.",
-detail: "Tạo bảng, thêm dữ liệu và thực hiện truy vấn SQL."
-},
-
-{
-id: 7,
-title: "Python Cơ Bản",
-category: "Programming",
-level: "Beginner",
-image: "assets/images/course7.jpg",
-date: "2026-08-10",
-description: "Làm quen ngôn ngữ Python.",
-detail: "Học biến, vòng lặp, hàm và xử lý dữ liệu cơ bản."
-},
-
-{
-id: 8,
-title: "AI For Beginners",
-category: "AI",
-level: "Beginner",
-image: "assets/images/course8.jpg",
-date: "2026-08-15",
-description: "Khám phá trí tuệ nhân tạo.",
-detail: "Tìm hiểu khái niệm AI và các ứng dụng thực tế."
-}
-
+    {
+        id: 1,
+        title: "Lập trình Frontend cơ bản",
+        description: "Học HTML, CSS, JavaScript và Bootstrap 5 thực chiến từ con số 0.",
+        image: "assets/img/1.jpg", 
+        category: "Frontend",
+        level: "Beginner",
+        detail: "Khóa học xây dựng nền tảng vững chắc về Front-End. Học viên được thực hành cắt giao diện website chuẩn responsive tương thích mọi loại thiết bị điện thoại, máy tính.",
+        date: "20/07/2026"
+    },
+    {
+        id: 2,
+        title: "Lập trình Backend NodeJS",
+        description: "Xây dựng hệ thống Server, RESTful API mạnh mẽ với NodeJS và Express.",
+        image: "assets/img/2.jpg", 
+        category: "Backend",
+        level: "Intermediate",
+        detail: "Khóa học đi sâu vào tư duy lập trình phía Máy chủ (Server). Quản lý luồng dữ liệu, xử lý xác thực người dùng (Auth) và thiết kế hệ thống tối ưu hiệu năng cao.",
+        date: "25/07/2026"
+    },
+    {
+        id: 3,
+        title: "Cơ sở dữ liệu MySQL",
+        description: "Làm chủ ngôn ngữ SQL, thiết kế và tối ưu hóa cơ sở dữ liệu doanh nghiệp.",
+        image: "assets/img/3.jpg", 
+        category: "Database",
+        level: "Beginner",
+        detail: "Học cách viết các câu lệnh truy vấn từ cơ bản đến phức tạp, tối ưu chỉ mục (Index), liên kết bảng dữ liệu phục vụ cho các ứng dụng thực tế lớn.",
+        date: "01/08/2026"
+    },
+    {
+        id: 4,
+        title: "Nhập môn Trí tuệ nhân tạo (AI)",
+        description: "Khám phá thế giới AI, học máy (Machine Learning) và ứng dụng thực tế.",
+        image: "assets/img/4.jpg", 
+        category: "AI",
+        level: "Intermediate",
+        detail: "Hiểu bản chất cách hoạt động của các mô hình AI lớn hiện nay. Thực hành huấn luyện các mô hình phân loại dữ liệu và nhận diện hình ảnh cơ bản.",
+        date: "15/08/2026"
+    },
+    {
+        id: 5,
+        title: "Lập trình ứng dụng ReactJS",
+        description: "Làm chủ thư viện UI phổ biến nhất thế giới để xây dựng Single Page Application.",
+        image: "assets/img/5.jpg", 
+        category: "Frontend",
+        level: "Intermediate",
+        detail: "Học về Component, State, Props, Hooks và cách quản lý State toàn cục với Redux. Tự xây dựng các ứng dụng Web App mượt mà, tốc độ cao.",
+        date: "18/08/2026"
+    },
+    {
+        id: 6,
+        title: "Xây dựng Web API bằng Java Boot",
+        description: "Phát triển các ứng dụng Backend quy mô lớn, tính bảo mật cao với Spring Framework.",
+        image: "assets/img/6.jpg", 
+        category: "Backend",
+        level: "Intermediate",
+        detail: "Lập trình Backend chuyên nghiệp với Java Spring Boot. Thiết lập kiến trúc Microservices, tích hợp bảo mật Spring Security và kết nối Hibernate/JPA.",
+        date: "22/08/2026"
+    },
+    {
+        id: 7,
+        title: "Cơ bản ngôn ngữ Python",
+        description: "Bước đệm hoàn hảo cho người mới bắt đầu học lập trình và phân tích dữ liệu.",
+        image: "assets/img/7.jpg", 
+        category: "Programming",
+        level: "Beginner",
+        detail: "Học cú pháp Python, các cấu trúc dữ liệu cơ bản (List, Dict), lập trình hướng đối tượng (OOP) và làm quen với thư viện xử lý số liệu Pandas.",
+        date: "05/09/2026"
+    },
+    {
+        id: 8,
+        title: "Phân tích dữ liệu với MongoDB",
+        description: "Làm chủ cơ sở dữ liệu dạng tài liệu NoSQL linh hoạt, mở rộng quy mô lớn.",
+        image: "assets/img/8.jpg", 
+        category: "Database",
+        level: "Intermediate",
+        detail: "Tìm hiểu kiến trúc dữ liệu phi quan hệ (NoSQL). Thực hành các kỹ thuật lưu trữ dữ liệu JSON/BSON, Aggregation Pipeline nâng cao để phân tích dữ liệu lớn.",
+        date: "12/09/2026"
+    }
 ];
